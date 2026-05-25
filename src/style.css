@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+*, *::before, *::after { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+:root {
+  /* Geleneksel Jokey Kulübü Teması - Mat, Zarif ve Göz Yormayan */
+  --bg:        #ECEAE4; /* Fildişi / Mat Krem Arka Plan */
+  --bg2:       #F5F4F0; /* Kartlar için bir ton açık fildişi */
+  --bg3:       #E1DED5; /* Hover ve vurgu durumları */
+  --border:    #D1CDC0; /* Yumuşak kenarlıklar */
+  --border2:   #BDB8A6;
+
+  /* Header ve Koyu Vurgular */
+  --header-bg: #1D2420; /* Çok koyu orman yeşili / füme */
+  --header-text:#F5F4F0;
+
+  /* Klasik Yarış Renkleri */
+  --green:     #2C4A34; /* Tok İngiliz Yarış Yeşili */
+  --green2:    #1E3324;
+  --amber:     #8B5A2B; /* Eyer Kahvesi / Mat Altın */
+  --amber2:    #6E4621;
+  --red:       #8A2B2B; /* Mat Kiremit */
+  --blue:      #2B4C8A;
+
+  /* Metin Renkleri */
+  --text:      #2A2A2A; /* Neredeyse siyah, mürekkep rengi */
+  --text-dim:  #5C5C5C;
+  --text-muted:#7A7A7A;
+
+  /* Tipografi */
+  --font:      'Inter', system-ui, -apple-system, sans-serif; /* Okunabilir, temiz gövde metni */
+  --font-num:  'Inter', monospace; 
+  --font-head: 'Playfair Display', serif; /* Prestijli, tırnaklı başlık fontu */
+  
+  /* Yumuşak ve Gerçekçi Gölgeler */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app { min-height: 100vh; }
+
+button { 
+  font-family: inherit; 
+  cursor: pointer; 
+  border: none; 
+  outline: none; 
+}
+
+input { font-family: var(--font-num); }
+
+/* Scrollbar Tasarımı */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Klasik Butonlar ── */
+.btn {
+  display: inline-flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 8px;
+  padding: 10px 20px; 
+  border-radius: 2px; /* Keskin, klasik köşeler */
+  font-family: var(--font);
+  font-weight: 500; 
+  font-size: 13px; 
+  transition: all 0.2s ease;
+  cursor: pointer; 
+  border: 1px solid transparent; 
+  white-space: nowrap; 
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-sm  { padding: 6px 14px; font-size: 12px; }
+.btn-lg  { padding: 14px 28px; font-size: 14px; }
+.btn-xl  { padding: 18px 40px; font-size: 15px; font-family: var(--font-head); letter-spacing: 0.1em; }
+
+.btn-primary {
+  background: var(--green); 
+  color: var(--header-text);
+  border: 1px solid var(--green2);
+}
+.btn-primary:hover:not(:disabled) { 
+  background: var(--green2); 
+  box-shadow: var(--shadow-md);
+}
+.btn-primary:disabled { 
+  background: var(--bg3); 
+  color: var(--text-muted); 
+  border-color: var(--border);
+  cursor: not-allowed; 
+  box-shadow: none;
+}
+
+.btn-outline {
+  background: transparent; 
+  color: var(--text);
+  border: 1px solid var(--text-muted);
+}
+.btn-outline:hover:not(:disabled) { 
+  background: var(--text); 
+  color: var(--bg2);
+}
+.btn-outline:disabled { opacity: 0.5; cursor: not-allowed; border-color: var(--border); }
+
+.btn-amber {
+  background: var(--amber); 
+  color: var(--header-text);
+  border: 1px solid var(--amber2);
+}
+.btn-amber:hover:not(:disabled) { background: var(--amber2); }
+
+.btn-ghost { 
+  background: transparent; 
+  color: var(--text-dim); 
+  padding: 6px 12px; 
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.btn-ghost:hover { color: var(--text); background: var(--bg3); }
+
+/* ── Kartlar ── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Etiketler ── */
+.tag {
+  display: inline-flex; 
+  align-items: center;
+  padding: 4px 8px; 
+  border-radius: 2px;
+  font-size: 11px; 
+  font-weight: 600; 
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-family: var(--font-num);
+}
+.tag-green  { background: #DCE3DE; color: var(--green); border: 1px solid #B8C7BE; }
+.tag-amber  { background: #E6DCD1; color: var(--amber); border: 1px solid #D1C0B0; }
+.tag-red    { background: #E6D4D4; color: var(--red); border: 1px solid #D1B6B6; }
+.tag-dim    { background: var(--bg3); color: var(--text-dim); border: 1px solid var(--border); }
+
+/* ── Yardımcılar ── */
+.muted { color: var(--text-muted); }
+.dim   { color: var(--text-dim); }
